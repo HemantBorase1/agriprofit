@@ -1,11 +1,13 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, DollarSign, TrendingUp } from "lucide-react"
+import { Menu, IndianRupee, TrendingUp } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { Button } from "@/components/ui/button"
 import { UserMenu } from "./UserMenu"
+import { ThemeToggle } from "./ThemeToggle"
 import { Card } from "@/components/ui/card"
+import { formatCurrency } from "@/lib/utils"
 
 export function Header({ onMenuClick, user: userProp, farmName: farmNameProp }) {
   const { user: authUser, profile } = useAuth()
@@ -55,57 +57,11 @@ export function Header({ onMenuClick, user: userProp, farmName: farmNameProp }) 
         {/* Spacer */}
         <div className="flex-1" />
 
-        {/* Quick Stats */}
-        <div className="hidden lg:flex items-center gap-4">
-          <Card className="px-3 py-1.5 border-muted">
-            <div className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4 text-destructive" />
-              <div className="flex flex-col">
-                <span className="text-xs text-muted-foreground">Expenses</span>
-                <span className="text-sm font-semibold">
-                  ${stats.totalExpenses.toLocaleString()}
-                </span>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="px-3 py-1.5 border-muted">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" />
-              <div className="flex flex-col">
-                <span className="text-xs text-muted-foreground">Revenue</span>
-                <span className="text-sm font-semibold">
-                  ${stats.totalRevenue.toLocaleString()}
-                </span>
-              </div>
-            </div>
-          </Card>
-
-          {netProfit !== 0 && (
-            <Card
-              className={`px-3 py-1.5 border-muted ${
-                netProfit > 0 ? "bg-green-50 dark:bg-green-950" : ""
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <div className="flex flex-col">
-                  <span className="text-xs text-muted-foreground">Net</span>
-                  <span
-                    className={`text-sm font-semibold ${
-                      netProfit > 0 ? "text-green-600 dark:text-green-400" : "text-destructive"
-                    }`}
-                  >
-                    ${netProfit > 0 ? "+" : ""}
-                    {netProfit.toLocaleString()}
-                  </span>
-                </div>
-              </div>
-            </Card>
-          )}
+        {/* Actions */}
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <UserMenu user={user} farmName={farmName} />
         </div>
-
-        {/* User Menu */}
-        <UserMenu user={user} farmName={farmName} />
       </div>
     </header>
   )

@@ -41,6 +41,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { formatCurrency } from "@/lib/utils"
 
 const categories = [
   { value: "all", label: "All Categories" },
@@ -146,10 +147,7 @@ export function ExpenseList() {
         </CardHeader>
         <CardContent>
           <div className="text-3xl font-bold">
-            ${totalExpenses.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}
+            {formatCurrency(totalExpenses)}
           </div>
         </CardContent>
       </Card>
@@ -271,10 +269,7 @@ export function ExpenseList() {
                         )}
                       </TableCell>
                       <TableCell className="text-right font-medium">
-                        ${parseFloat(expense.amount).toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
+                        {formatCurrency(parseFloat(expense.amount))}
                       </TableCell>
                       <TableCell className="text-right">
                         {expense.quantity && expense.unit

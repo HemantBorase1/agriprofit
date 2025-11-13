@@ -191,7 +191,7 @@ export function AICropPlannerForm() {
               <Label htmlFor="budget_constraint">Budget Constraint *</Label>
               <Input
                 id="budget_constraint"
-                placeholder="e.g., $5000, Limited budget, No constraint"
+                placeholder="e.g., ₹500000, Limited budget, No constraint"
                 {...register("budget_constraint")}
               />
               {errors.budget_constraint && (

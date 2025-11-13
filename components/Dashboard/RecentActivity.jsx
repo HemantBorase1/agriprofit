@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog"
 import { Receipt, TrendingUp, Leaf } from "lucide-react"
 import { CropForm } from "@/components/Crops/CropForm"
+import { formatCurrency } from "@/lib/utils"
 
 export function RecentActivity() {
   const { expenses, loading: expensesLoading, fetchExpenses } = useExpenses()
@@ -152,9 +153,9 @@ export function RecentActivity() {
                         <TableCell className="text-sm truncate max-w-[200px]">
                           {expense.description}
                         </TableCell>
-                        <TableCell className="text-right font-medium">
-                          ${parseFloat(expense.amount).toFixed(2)}
-                        </TableCell>
+                      <TableCell className="text-right font-medium">
+                        {formatCurrency(parseFloat(expense.amount))}
+                      </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -201,7 +202,7 @@ export function RecentActivity() {
                           {parseFloat(yieldRecord.quantity).toFixed(2)} {yieldRecord.unit}
                         </TableCell>
                         <TableCell className="text-right font-medium">
-                          ${parseFloat(yieldRecord.total_revenue).toFixed(2)}
+                          {formatCurrency(parseFloat(yieldRecord.total_revenue))}
                         </TableCell>
                       </TableRow>
                     ))}

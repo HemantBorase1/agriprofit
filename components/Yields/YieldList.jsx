@@ -42,6 +42,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { formatCurrency } from "@/lib/utils"
 
 export function YieldList() {
   const {
@@ -138,10 +139,7 @@ export function YieldList() {
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-primary">
-              ${totalRevenue.toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
+              {formatCurrency(totalRevenue)}
             </div>
           </CardContent>
         </Card>
@@ -287,23 +285,17 @@ export function YieldList() {
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        {parseFloat(yieldRecord.quantity).toLocaleString("en-US", {
+                        {parseFloat(yieldRecord.quantity).toLocaleString("en-IN", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })}{" "}
                         {yieldRecord.unit}
                       </TableCell>
                       <TableCell className="text-right">
-                        ${parseFloat(yieldRecord.sale_price).toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
+                        {formatCurrency(parseFloat(yieldRecord.sale_price))}
                       </TableCell>
                       <TableCell className="text-right font-medium">
-                        ${parseFloat(yieldRecord.total_revenue).toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
+                        {formatCurrency(parseFloat(yieldRecord.total_revenue))}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">

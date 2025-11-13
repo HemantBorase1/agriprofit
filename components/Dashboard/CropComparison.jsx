@@ -15,6 +15,7 @@ import { useExpenses } from "@/hooks/useExpenses"
 import { useYields } from "@/hooks/useYields"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { TrendingUp, TrendingDown } from "lucide-react"
+import { formatCurrency } from "@/lib/utils"
 
 export function CropComparison() {
   const { expenses, loading: expensesLoading, fetchExpenses } = useExpenses()
@@ -146,15 +147,12 @@ export function CropComparison() {
                 />
                 <YAxis
                   tick={{ fontSize: 12 }}
-                  tickFormatter={(value) => `$${value.toFixed(0)}`}
+                  tickFormatter={(value) =>
+                    formatCurrency(value, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+                  }
                 />
                 <Tooltip
-                  formatter={(value) => [
-                    `$${parseFloat(value).toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}`,
-                  ]}
+                  formatter={(value) => [formatCurrency(value)]}
                   labelStyle={{ color: "#000" }}
                 />
                 <Legend />
@@ -204,19 +202,19 @@ export function CropComparison() {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Revenue:</span>
                       <span className="font-medium">
-                        ${mostProfitable.revenue.toFixed(2)}
+                        {formatCurrency(mostProfitable.revenue)}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Expenses:</span>
                       <span className="font-medium">
-                        ${mostProfitable.expenses.toFixed(2)}
+                        {formatCurrency(mostProfitable.expenses)}
                       </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t">
                       <span className="font-semibold">Profit:</span>
                       <span className="font-bold text-green-600">
-                        +${mostProfitable.profit.toFixed(2)}
+                        {`+${formatCurrency(mostProfitable.profit)}`}
                       </span>
                     </div>
                   </div>
@@ -244,20 +242,21 @@ export function CropComparison() {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Revenue:</span>
                       <span className="font-medium">
-                        ${leastProfitable.revenue.toFixed(2)}
+                        {formatCurrency(leastProfitable.revenue)}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Expenses:</span>
                       <span className="font-medium">
-                        ${leastProfitable.expenses.toFixed(2)}
+                        {formatCurrency(leastProfitable.expenses)}
                       </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t">
                       <span className="font-semibold">Profit:</span>
                       <span className="font-bold text-red-600">
-                        {leastProfitable.profit >= 0 ? "+" : ""}
-                        ${leastProfitable.profit.toFixed(2)}
+                        {leastProfitable.profit >= 0
+                          ? `+${formatCurrency(leastProfitable.profit)}`
+                          : `-${formatCurrency(Math.abs(leastProfitable.profit))}`}
                       </span>
                     </div>
                   </div>

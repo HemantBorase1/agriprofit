@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { X } from "lucide-react"
+import { formatCurrency } from "@/lib/utils"
 
 export function ExpenseChart() {
   const { expenses, loading, fetchExpenses } = useExpenses()
@@ -138,16 +139,12 @@ export function ExpenseChart() {
               />
               <YAxis
                 tick={{ fontSize: 12 }}
-                tickFormatter={(value) => `$${value.toFixed(0)}`}
+                tickFormatter={(value) =>
+                  formatCurrency(value, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+                }
               />
               <Tooltip
-                formatter={(value) => [
-                  `$${parseFloat(value).toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}`,
-                  "Amount",
-                ]}
+                formatter={(value) => [formatCurrency(value), "Amount"]}
                 labelStyle={{ color: "#000" }}
               />
               <Legend />

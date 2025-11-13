@@ -26,7 +26,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
+import { cn, formatCurrency } from "@/lib/utils"
 import { generatePDFReport } from "@/utils/pdfGenerator"
 import { generateExcelReport } from "@/utils/excelGenerator"
 
@@ -351,19 +351,13 @@ export function ReportGenerator({ farmName = "Farm" }) {
               <div>
                 <span className="text-muted-foreground">Expenses:</span>{" "}
                 <span className="font-medium">
-                  ${totalExpenses.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
+                  {formatCurrency(totalExpenses)}
                 </span>
               </div>
               <div>
                 <span className="text-muted-foreground">Revenue:</span>{" "}
                 <span className="font-medium">
-                  ${totalRevenue.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
+                  {formatCurrency(totalRevenue)}
                 </span>
               </div>
               <div>

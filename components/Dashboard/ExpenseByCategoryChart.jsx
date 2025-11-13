@@ -11,6 +11,7 @@ import {
 } from "recharts"
 import { useExpenses } from "@/hooks/useExpenses"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { formatCurrency } from "@/lib/utils"
 
 const COLORS = [
   "hsl(var(--primary))",
@@ -114,15 +115,7 @@ export function ExpenseByCategoryChart() {
                     />
                   ))}
                 </Pie>
-                <Tooltip
-                  formatter={(value) => [
-                    `$${parseFloat(value).toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}`,
-                    "Amount",
-                  ]}
-                />
+                <Tooltip formatter={(value) => [formatCurrency(value), "Amount"]} />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>
@@ -152,10 +145,7 @@ export function ExpenseByCategoryChart() {
                           {percentage.toFixed(1)}%
                         </span>
                         <span className="font-medium">
-                          ${item.value.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
+                          {formatCurrency(item.value)}
                         </span>
                       </div>
                     </div>

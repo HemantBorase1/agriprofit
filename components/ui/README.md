@@ -90,7 +90,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   <TableBody>
     <TableRow>
       <TableCell>Item 1</TableCell>
-      <TableCell>$100</TableCell>
+      <TableCell>₹100</TableCell>
     </TableRow>
   </TableBody>
 </Table>

@@ -2,7 +2,8 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { CheckCircle2, AlertTriangle, DollarSign, Calendar, Sprout } from "lucide-react"
+import { CheckCircle2, AlertTriangle, IndianRupee, Calendar, Sprout } from "lucide-react"
+import { formatCurrency } from "@/lib/utils"
 
 export function AICropPlannerResult({ result }) {
   if (!result) return null
@@ -100,14 +101,11 @@ export function AICropPlannerResult({ result }) {
             <div className="space-y-4">
               <div className="flex items-center justify-between p-4 rounded-lg bg-primary/10 border border-primary/20">
                 <div className="flex items-center gap-2">
-                  <DollarSign className="h-5 w-5 text-primary" />
+                  <IndianRupee className="h-5 w-5 text-primary" />
                   <span className="text-lg font-semibold">Total Estimated Cost</span>
                 </div>
                 <span className="text-2xl font-bold text-primary">
-                  ${estimated_budget?.total_estimated_cost?.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
+                  {formatCurrency(estimated_budget?.total_estimated_cost ?? 0)}
                 </span>
               </div>
 
@@ -123,10 +121,7 @@ export function AICropPlannerResult({ result }) {
                         {key.replace(/_/g, " ")}
                       </span>
                       <span className="text-muted-foreground">
-                        ${typeof value === "number" ? value.toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        }) : value}
+                        {typeof value === "number" ? formatCurrency(value) : value}
                       </span>
                     </div>
                   ))}
