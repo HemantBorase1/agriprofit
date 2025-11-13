@@ -7,6 +7,7 @@ import {
   Receipt, 
   TrendingUp, 
   BarChart3, 
+  Sparkles,
   X
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -17,6 +18,7 @@ const navigation = [
   { name: "Expenses", href: "/expenses", icon: Receipt },
   { name: "Yields", href: "/yields", icon: TrendingUp },
   { name: "Reports", href: "/reports", icon: BarChart3 },
+  { name: "AI Crop Planner", href: "/ai-crop-planner", icon: Sparkles },
 ]
 
 export function Sidebar({ isOpen, onClose }) {
